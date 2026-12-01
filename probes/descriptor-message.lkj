@@ -1,0 +1,6 @@
+// Published File message API consumes sent File owners and returns received ones.
+pub fn probe(mut stream: File, file: File, deadline: usize) -> Result<(usize, Vec<File>), i64> {
+    let _sent = stream.send_message(b"x", vec![file], deadline)?;
+    let mut bytes = [0u8; 16];
+    stream.receive_message(&mut bytes, 1usize, deadline)
+}

@@ -1,0 +1,4 @@
+// A restricted port grant can select a numeric IPv4 destination at runtime.
+pub fn probe(mut port: TcpPort, address: &str) -> Result<Connector, i64> {
+    port.connector(address)
+}

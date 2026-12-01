@@ -1,4 +1,4 @@
-// Expected E_BORROW on the pinned compiler. No String, mutation of bytes or live payload view is needed.
+// Previously E_BORROW at e6d13590b; accepted at 6de4aa35c. No String, mutation of bytes or live payload view is needed.
 pub fn probe(bytes: &[u8]) -> usize {
     match std::str::from_utf8(bytes) {
         Ok(_) => bytes.len(),

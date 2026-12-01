@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p target/probes
-for name in unix-socket send-descriptor writable-mapping destination-authority connect-deadline array-to-vec empty-slice string-strip-prefix tls-library tls-split-ascii-whitespace function-item-map-err html-loop-view owner-replacement image-view-array image-owned-array-iteration string-match-loop-compare pages-net-late-type pages-net-collection-type pages-net-string-parse; do
+for name in send-descriptor writable-mapping destination-authority array-to-vec empty-slice string-strip-prefix tls-library function-item-map-err owner-replacement image-view-array image-owned-array-iteration string-match-loop-compare pages-net-late-type pages-net-collection-type pages-net-string-parse; do
   source="probes/$name.lkj"
   if .toolchain/lkjscript check "$source" >"target/probes/$name.log" 2>&1; then
     printf 'Unexpectedly accepted: %s\n' "$source"
@@ -26,3 +26,9 @@ printf 'Accepted the loop-view rewrites and function-item callback workaround.\n
 .toolchain/lkjscript check probes/string-match-loop-compare-workaround.lkj
 .toolchain/lkjscript check probes/pages-net-accepted.lkj
 printf 'Accepted the image, CSS comparison and stylesheet inference rewrites.\n'
+
+# Former gaps and the published replacement APIs (compile-time witnesses).
+for name in unix-socket connect-deadline descriptor-message tcp-port-authority html-loop-view tls-split-ascii-whitespace; do
+  .toolchain/lkjscript check "probes/$name.lkj"
+  printf 'Accepted: %s\n' "$name"
+done
